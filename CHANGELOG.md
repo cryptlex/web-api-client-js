@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.2](https://github.com/cryptlex/web-api-client-js/compare/v1.2.1...v1.2.2) (2026-12-30)
+
+
+### Documentation
+
+* mark package as deprecated. This is the final version.
+
 ## [1.2.1](https://github.com/cryptlex/web-api-client-js/compare/v1.2.0...v1.2.1) (2023-10-25)
 
 

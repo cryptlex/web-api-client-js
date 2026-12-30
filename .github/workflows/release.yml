@@ -1,43 +1,43 @@
-name: Build @cryptlex/web-api-client
+name: Publish and deprecate @cryptlex/web-api-client
 
+# Run manually from main to publish the final version and mark the whole package as deprecated on npm.
 on:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
+
+permissions:
+  id-token: write # for npm Trusted Publishing
+  contents: read
 
 jobs:
-  release-please:
+  publish-and-deprecate:
     runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
     steps:
-      # Release Please creates a PR on main
-      - uses: google-github-actions/release-please-action@v3
-        id: release
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          release-type: node
-          package-name: '@cryptlex/web-api-client'
-
-      # Publish to NPM
-      # If statements ensure that release is published to registries only when a new release is created.
-      - uses: actions/checkout@v3
-        if: ${{ steps.release.outputs.release_created }}
-      - uses: actions/setup-node@v3
-        if: ${{ steps.release.outputs.release_created }}
-        with:
-          node-version: 16
+          node-version: 24
           registry-url: "https://registry.npmjs.org"
+      # Trusted Publishing needs npm 11.5.1 or later
+      - name: Update npm
+        run: npm install -g npm@11.6.2
       - name: Build library
-        if: ${{ steps.release.outputs.release_created }}
-        run: | 
+        run: |
           npm ci
           npm run build
 
-      # - name: Generate docs
-      #   if: ${{ steps.release.outputs.release_created }}
-      #   run: | 
-      #     npm run generate-docs
+      # Skipped if the version is already on npm, so the workflow can be run again if only the deprecation failed.
+      - name: Publish to npm
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "@cryptlex/web-api-client@$VERSION" version | grep -q .; then
+            echo "Version $VERSION is already published."
+          else
+            npm publish --access public
+          fi
 
-      - name: NPM Publish
-        if: ${{ steps.release.outputs.release_created }}
-        run: npm publish --access public
+      # Trusted Publishing doesn't cover npm deprecate, so this needs a granular access token.
+      - name: Deprecate all versions on npm
+        run: npm deprecate @cryptlex/web-api-client "This package is deprecated and no longer maintained. Use the Cryptlex Web API directly instead https://cryptlex.com/reference/web-api"
         env:
-          NODE_AUTH_TOKEN: ${{secrets.NPM_TOKEN}}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
