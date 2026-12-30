@@ -1,6 +1,6 @@
-name: Publish and deprecate @cryptlex/web-api-client
+name: Publish @cryptlex/web-api-client
 
-# Run manually from main to publish the final version and mark the whole package as deprecated on npm.
+# Run manually from main to publish the final version. The package is then deprecated on the npm website.
 on:
   workflow_dispatch:
 
@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  publish-and-deprecate:
+  publish:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
     steps:
@@ -26,18 +26,5 @@ jobs:
           npm ci
           npm run build
 
-      # Skipped if the version is already on npm, so the workflow can be run again if only the deprecation failed.
       - name: Publish to npm
-        run: |
-          VERSION=$(node -p "require('./package.json').version")
-          if npm view "@cryptlex/web-api-client@$VERSION" version | grep -q .; then
-            echo "Version $VERSION is already published."
-          else
-            npm publish --access public
-          fi
-
-      # Trusted Publishing doesn't cover npm deprecate, so this needs a granular access token.
-      - name: Deprecate all versions on npm
-        run: npm deprecate @cryptlex/web-api-client "This package is deprecated and no longer maintained. Use the Cryptlex Web API directly instead https://cryptlex.com/reference/web-api"
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public
