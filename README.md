@@ -1,7 +1,7 @@
 # @cryptlex/web-api-client
 
 > [!WARNING]
-> This package is deprecated and no longer maintained. Please don't use it in new projects. Call the [Cryptlex Web API](https://api.cryptlex.com/v3/docs) directly instead.
+> This package is deprecated and no longer maintained. Please don't use it in new projects. Use the [Cryptlex Web API](https://cryptlex.com/reference/web-api) directly instead.
 
 [![latest-npm-version](https://badge.fury.io/js/@cryptlex%2Fweb-api-client.svg)](https://www.npmjs.com/package/@cryptlex/web-api-client) ![build](https://github.com/cryptlex/web-api-client-js/actions/workflows/release.yml/badge.svg)
 
