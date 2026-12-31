@@ -1,12 +1,15 @@
 # @cryptlex/web-api-client
 
+> [!WARNING]
+> This package is deprecated and no longer maintained. Please don't use it in new projects. Use the [Cryptlex Web API](https://cryptlex.com/reference/web-api) directly instead.
+
 [![latest-npm-version](https://badge.fury.io/js/@cryptlex%2Fweb-api-client.svg)](https://www.npmjs.com/package/@cryptlex/web-api-client) ![build](https://github.com/cryptlex/web-api-client-js/actions/workflows/release.yml/badge.svg)
 
 The Cryptlex Web API Client library provides access to the Cryptlex Web API from applications written in JavaScript. The library maintains types for supporting TypeScript(=>3.5).
 
 # Requirements
 
-Node 14 or higher
+Node 22 or higher
 
 # Installation
 
