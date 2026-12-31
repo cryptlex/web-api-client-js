@@ -6,7 +6,7 @@
 ### Bug Fixes
 
 * send the `Cryptlex-Account-Id` header with every request
-* require Node.js 26 or later
+* require Node.js 22 or later
 
 
 ### Documentation

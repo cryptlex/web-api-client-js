@@ -9,7 +9,7 @@ The Cryptlex Web API Client library provides access to the Cryptlex Web API from
 
 # Requirements
 
-Node 26 or higher
+Node 22 or higher
 
 # Installation
 
