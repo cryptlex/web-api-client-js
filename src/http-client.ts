@@ -48,11 +48,14 @@ export class HttpClient {
    * @param {CryptlexWebApiClientOptions} options CryptlexWebApiClientOptions
    */
   constructor(options: CryptlexWebApiClientOptions) {
+    const accountId = getAccountId(options.accessToken);
+
     this.instance = axios.create({
       baseURL: options.baseUrl,
       timeout: options.timeout,
       headers: {
         Authorization: `Bearer ${options.accessToken}`,
+        ...(accountId && { "Cryptlex-Account-Id": accountId }),
       },
     });
 
@@ -181,4 +184,29 @@ function sleep(ms: Milliseconds = DEFAULT_SLEEP_TIME): Promise<void> {
   return new Promise((resolve) => {
     return setTimeout(resolve, ms);
   });
+}
+
+/**
+ * @internal
+ * @ignore
+ *
+ * Reads the account ID from the access token's `tenantid` claim.
+ * @param {string} accessToken Access token
+ * @returns {string | undefined} Account ID, or undefined if the token can't be read.
+ */
+function getAccountId(accessToken: string): string | undefined {
+  try {
+    const payload = accessToken
+      .split(".")[1]
+      .replace(/-/g, "+")
+      .replace(/_/g, "/");
+    // JWT payloads are UTF-8, which atob alone does not decode.
+    const bytes = Uint8Array.from(atob(payload), (char) => char.charCodeAt(0));
+    const claims = JSON.parse(new TextDecoder().decode(bytes)) as {
+      tenantid?: unknown;
+    };
+    return typeof claims.tenantid === "string" ? claims.tenantid : undefined;
+  } catch {
+    return undefined;
+  }
 }

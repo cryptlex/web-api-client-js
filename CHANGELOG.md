@@ -3,6 +3,11 @@
 ## [1.2.2](https://github.com/cryptlex/web-api-client-js/compare/v1.2.1...v1.2.2) (2026-12-30)
 
 
+### Bug Fixes
+
+* send the `Cryptlex-Account-Id` header with every request
+
+
 ### Documentation
 
 * mark package as deprecated. This is the final version.
